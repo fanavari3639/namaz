@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 آموزش نمازهای یومیه - دبستان پروین اعتصامی 🌸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #fef9f3 0%, #f0f8ff 50%, #fdf0f5 100%);
+    min-height: 100vh;
+    padding: 15px;
+    color: #4a3f5c;
+    overflow-x: hidden;
+  }
+  
+  /* پس‌زمینه تزئینی */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,182,193,0.15) 0%, transparent 40%),
+                radial-gradient(circle, rgba(173,216,230,0.15) 0%, transparent 40%);
+    background-position: 0 0, 50% 50%;
+    background-size: 400px 400px, 600px 600px;
+    z-index: -1;
+    animation: floatBg 30s infinite linear;
+  }
+  
+  @keyframes floatBg { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  
+  .container { max-width: 900px; margin: 0 auto; }
+  
+  /* هدر بالای صفحه (مشخصات) */
+  .top-info {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    border: 2px solid #ffc8dd;
+    box-shadow: 0 4px 15px rgba(255,182,193,0.2);
+    backdrop-filter: blur(5px);
+  }
+  .top-info .bismillah {
+    font-size: 18px;
+    font-weight: 900;
+    color: #2d6a8f;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .top-info .details {
+    font-size: 13px;
+    font-weight: 700;
+    color: #8a6fa5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  .top-info .details span {
+    background: #fff0f6;
+    padding: 4px 12px;
+    border-radius: 10px;
+  }
+
+  /* هدر اصلی */
+  .header {
+    background: linear-gradient(135deg, #ffffff 0%, #fef5f9 100%);
+    border-radius: 30px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255,182,193,0.3);
+    border: 3px dashed #ffc8dd;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .header h1 { font-size: 24px; color: #d63384; font-weight: 900; text-shadow: 2px 2px 0 #fff; margin-bottom: 8px; }
+  .header p { font-size: 14px; color: #8a6fa5; font-weight: 700; }
+  
+  /* منوی اصلی نمازها */
+  .prayer-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .prayer-btn {
+    background: linear-gradient(145deg, #ffffff, #fef0f5);
+    border: 3px solid #ffc8dd;
+    border-radius: 22px;
+    padding: 18px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 0 #ffd6e3, 0 8px 15px rgba(255,182,193,0.3);
+    font-family: inherit;
+  }
+  .prayer-btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #ffd6e3, 0 12px 20px rgba(255,182,193,0.4); }
+  .prayer-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 #ffd6e3; }
+  .prayer-btn .emoji { font-size: 32px; display: block; margin-bottom: 6px; }
+  .prayer-btn .name { font-size: 16px; font-weight: 900; color: #d63384; display: block; }
+  .prayer-btn .rakat { font-size: 12px; font-weight: 700; color: #8a6fa5; background: #fff0f6; border-radius: 10px; padding: 2px 8px; display: inline-block; margin-top: 5px; }
+  
+  /* صفحه آموزش */
+  .lesson-screen {
+    display: none;
+    background: linear-gradient(145deg, #ffffff, #fef9f3);
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(173,216,230,0.3);
+    border: 3px solid #b8e0f0;
+    animation: fadeIn 0.5s;
+  }
+  .lesson-screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  
+  .lesson-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+  .lesson-title { font-size: 20px; font-weight: 900; color: #d63384; background: #fff0f6; padding: 8px 18px; border-radius: 20px; }
+  .back-btn { background: linear-gradient(145deg, #ff9ec4, #ff7eb3); color: white; border: none; padding: 10px 18px; border-radius: 15px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 4px 0 #e06a9a; transition: all 0.2s; }
+  .back-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #e06a9a; }
+  
+  /* نوار پیشرفت */
+  .progress-bar { background: #f0e6f6; border-radius: 15px; height: 20px; margin: 10px 0 15px; overflow: hidden; position: relative; }
+  .progress-fill { background: linear-gradient(90deg, #ff9ec4, #b8e0f0, #c8e6c9); height: 100%; width: 0%; border-radius: 15px; transition: width 0.5s ease; }
+  .progress-text { position: absolute; top: 0; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 700; color: #4a3f5c; line-height: 20px; }
+  
+  /* کارت مرحله */
+  .step-card { background: linear-gradient(145deg, #ffffff, #f5fbff); border-radius: 22px; padding: 20px; border: 3px solid #b8e0f0; margin: 15px 0; animation: slideIn 0.4s; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+  .step-number { display: inline-block; background: linear-gradient(145deg, #b8e0f0, #8ecae6); color: white; width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; font-weight: 900; font-size: 18px; margin-bottom: 10px; box-shadow: 0 4px 0 #6bafd0; }
+  .step-title { font-size: 17px; font-weight: 900; color: #d63384; margin-bottom: 10px; }
+  .step-content { font-size: 15px; line-height: 1.9; color: #4a3f5c; font-weight: 600; }
+  .step-content .arabic { font-size: 18px; color: #2d6a8f; background: #f0f8ff; padding: 8px 14px; border-radius: 12px; display: block; margin: 8px 0; text-align: center; font-weight: 700; border-right: 4px solid #b8e0f0; }
+  .step-content .meaning { font-size: 13px; color: #8a6fa5; background: #fef9f3; padding: 6px 12px; border-radius: 10px; display: block; margin: 6px 0; }
+  .tip-box { background: #fff9e6; border: 2px dashed #ffd966; border-radius: 15px; padding: 12px; margin: 12px 0; font-size: 13px; font-weight: 700; color: #8a6f00; }
+  .tip-box::before { content: '💡 '; }
+  
+  /* نمایش تصویر نماز */
+  .image-container {
+    text-align: center;
+    margin: 15px 0;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 10px;
+    border: 2px solid #e6f0fa;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+  .prayer-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 15px;
+    display: inline-block;
+  }
+  
+  /* دکمه‌های ناوبری */
+  .nav-buttons { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px; }
+  .nav-btn { flex: 1; padding: 14px; border: none; border-radius: 18px; font-family: inherit; font-weight: 900; font-size: 15px; cursor: pointer; transition: all 0.2s; }
+  .next-btn { background: linear-gradient(145deg, #a8e6a3, #7dd87d); color: white; box-shadow: 0 5px 0 #5cb85c; }
+  .prev-btn { background: linear-gradient(145deg, #ffd166, #ffc233); color: #8a6f00; box-shadow: 0 5px 0 #d9a400; }
+  .next-btn:active, .prev-btn:active { transform: translateY(3px); }
+  .next-btn:disabled, .prev-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  /* آزمون */
+  .quiz-screen { display: none; background: linear-gradient(145deg, #ffffff, #f0f8ff); border-radius: 30px; padding: 20px; box-shadow: 0 10px 30px rgba(173,216,230,0.3); border: 3px solid #c8e6c9; }
+  .quiz-screen.active { display: block; }
+  .question-card { background: #fff; border-radius: 20px; padding: 18px; margin: 15px 0; border: 3px solid #e6f0fa; }
+  .q-text { font-size: 16px; font-weight: 900; color: #2d6a8f; margin-bottom: 12px; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option { background: #f5fbff; border: 2px solid #b8e0f0; border-radius: 15px; padding: 12px 15px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 14px; text-align: right; transition: all 0.2s; color: #4a3f5c; }
+  .option:hover { background: #e6f4ff; transform: translateX(-3px); }
+  .option.selected { background: #d4edda; border-color: #7dd87d; }
+  .submit-quiz-btn { width: 100%; background: linear-gradient(145deg, #b8e0f0, #8ecae6); color: white; border: none; padding: 16px; border-radius: 18px; font-family: inherit; font-weight: 900; font-size: 17px; cursor: pointer; margin-top: 15px; box-shadow: 0 5px 0 #6bafd0; }
+  .submit-quiz-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #6bafd0; }
+  .quiz-start-btn { width: 100%; background: linear-gradient(145deg, #ffd166, #ffc233); color: #8a6f00; border: none; padding: 16px; border-radius: 18px; font-family: inherit; font-weight: 900; font-size: 17px; cursor: pointer; margin: 10px 0; box-shadow: 0 5px 0 #d9a400; }
+  
+  /* کارنامه */
+  .report-screen { display: none; background: linear-gradient(145deg, #ffffff, #fef9f3); border-radius: 30px; padding: 25px; text-align: center; border: 4px double #ffc8dd; box-shadow: 0 10px 30px rgba(255,182,193,0.4); }
+  .report-screen.active { display: block; }
+  .report-title { font-size: 22px; font-weight: 900; color: #d63384; margin-bottom: 15px; }
+  .score-circle { width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(#7dd87d var(--score-deg), #f0e6f6 0); display: flex; align-items: center; justify-content: center; margin: 15px auto; position: relative; }
+  .score-circle::before { content: ''; width: 110px; height: 110px; background: white; border-radius: 50%; position: absolute; }
+  .score-text { position: relative; font-size: 28px; font-weight: 900; color: #d63384; }
+  .report-message { font-size: 16px; font-weight: 700; color: #4a3f5c; margin: 15px 0; padding: 12px; background: #fff0f6; border-radius: 15px; }
+  .answer-key { text-align: right; margin-top: 20px; background: #f5fbff; border-radius: 20px; padding: 15px; }
+  .answer-key h3 { color: #2d6a8f; font-size: 16px; margin-bottom: 10px; }
+  .answer-item { font-size: 13px; font-weight: 700; color: #4a3f5c; padding: 8px; border-bottom: 1px dashed #b8e0f0; }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-item .correct-answer { color: #5cb85c; }
+
+  /* فرم مشخصات دانش‌آموز برای کارنامه */
+  .student-info-form {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f0f8ff;
+    border-radius: 20px;
+    border: 2px dashed #b8e0f0;
+  }
+  .student-info-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 900;
+    color: #2d6a8f;
+    margin-bottom: 8px;
+  }
+  .student-info-form input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #b8e0f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #4a3f5c;
+    outline: none;
+  }
+  .student-info-form input:focus { border-color: #7dd87d; }
+
+  .print-btn, .submit-quiz-btn, .restart-btn {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 18px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: all 0.2s;
+  }
+  .print-btn { background: linear-gradient(145deg, #b8e0f0, #8ecae6); color: white; box-shadow: 0 5px 0 #6bafd0; }
+  .restart-btn { background: linear-gradient(145deg, #ff9ec4, #ff7eb3); color: white; box-shadow: 0 5px 0 #e06a9a; }
+  .print-btn:active, .restart-btn:active { transform: translateY(3px); }
+
+  .hidden { display: none !important; }
+
+  /* استایل چاپ */
+  @media print {
+    body { background: white; padding: 0; }
+    .top-info, .header, .prayer-menu, .lesson-screen, .quiz-screen, .no-print, .nav-buttons { display: none !important; }
+    .report-screen { display: block !important; box-shadow: none; border: 2px solid #333; margin: 0; padding: 20px; }
+    .score-circle { border: 2px solid #ccc; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .score-text { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .answer-key { background: white; border: 1px solid #ccc; }
+    .report-message { background: white; border: 1px solid #ccc; }
+  }
+  
+  @media (max-width: 500px) {
+    .header h1 { font-size: 19px; }
+    .prayer-menu { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- هدر مشخصات بالای صفحه -->
+  <div class="top-info no-print">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="details">
+      <span>🏫 دبستان پروین اعتصامی</span>
+      <span>👩‍🏫 نام معلم: محدثه موسوی</span>
+      <span>📖 نام درس: هدیه های آسمانی</span>
+      <span>🎓 کلاس سوم یک</span>
+    </div>
+  </div>
+
+  <!-- هدر اصلی -->
+  <div class="header no-print">
+    <h1>🌸 آموزش نمازهای یومیه 🌸</h1>
+    <p>به کلاس سوم دخترانه خوش آمدی گلم! 🎀</p>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div id="mainMenu" class="no-print">
+    <div class="prayer-menu">
+      <button class="prayer-btn" onclick="startLesson('sobh')">
+        <span class="emoji">🌅</span>
+        <span class="name">نماز صبح</span>
+        <span class="rakat">۲ رکعت</span>
+      </button>
+      <button class="prayer-btn" onclick="startLesson('zohr')">
+        <span class="emoji">☀️</span>
+        <span class="name">نماز ظهر</span>
+        <span class="rakat">۴ رکعت</span>
+      </button>
+      <button class="prayer-btn" onclick="startLesson('asr')">
+        <span class="emoji">🌤️</span>
+        <span class="name">نماز عصر</span>
+        <span class="rakat">۴ رکعت</span>
+      </button>
+      <button class="prayer-btn" onclick="startLesson('maghreb')">
+        <span class="emoji">🌇</span>
+        <span class="name">نماز مغرب</span>
+        <span class="rakat">۳ رکعت</span>
+      </button>
+      <button class="prayer-btn" onclick="startLesson('esha')">
+        <span class="emoji">🌙</span>
+        <span class="name">نماز عشاء</span>
+        <span class="rakat">۴ رکعت</span>
+      </button>
+    </div>
+    
+    <button class="quiz-start-btn" onclick="startQuiz()">
+      🎯 آزمون تعاملی و کارنامه
+    </button>
+  </div>
+
+  <!-- صفحه آموزش -->
+  <div class="lesson-screen" id="lessonScreen">
+    <div class="lesson-header">
+      <span class="lesson-title" id="lessonTitle">نماز</span>
+      <button class="back-btn" onclick="goBack()">🔙 بازگشت</button>
+    </div>
+    
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+      <div class="progress-text" id="progressText">مرحله ۱ از ۵</div>
+    </div>
+    
+    <div class="step-card" id="stepCard">
+      <!-- محتوا به صورت داینامیک -->
+    </div>
+    
+    <div class="nav-buttons">
+      <button class="prev-btn" id="prevBtn" onclick="prevStep()">◀ مرحله قبل</button>
+      <button class="next-btn" id="nextBtn" onclick="nextStep()">مرحله بعد ▶</button>
+    </div>
+  </div>
+
+  <!-- صفحه آزمون -->
+  <div class="quiz-screen" id="quizScreen">
+    <div class="lesson-header">
+      <span class="lesson-title">🎯 آزمون تعاملی</span>
+      <button class="back-btn" onclick="goBack()">🔙 بازگشت</button>
+    </div>
+    <div id="quizContainer"></div>
+    <button class="submit-quiz-btn" onclick="submitQuiz()">✅ ثبت پاسخ‌ها و مشاهده کارنامه</button>
+  </div>
+
+  <!-- صفحه کارنامه -->
+  <div class="report-screen" id="reportScreen">
+    <!-- هدر مخصوص کارنامه برای چاپ -->
+    <div class="print-header" style="display:none; text-align:center; margin-bottom:15px; border-bottom:2px solid #d63384; padding-bottom:10px;">
+      <h2 style="font-size:20px; color:#d63384;">دبستان پروین اعتصامی</h2>
+      <p style="font-size:14px; font-weight:bold; color:#4a3f5c;">کارنامه درس هدیه‌های آسمانی (آموزش نماز)</p>
+      <p style="font-size:13px; color:#4a3f5c;">نام معلم: محدثه موسوی | کلاس سوم یک</p>
+    </div>
+
+    <div class="report-title no-print">🏆 کارنامه آزمون 🏆</div>
+    
+    <!-- فرم نام دانش‌آموز -->
+    <div class="student-info-form no-print" id="studentInfoForm">
+      <label>📝 نام و نام خانوادگی دانش‌آموز:</label>
+      <input type="text" id="studentNameInput" placeholder="مثلاً: فاطمه احمدی">
+    </div>
+    
+    <!-- بخش قابل چاپ -->
+    <div id="printableArea">
+      <div style="display:none; text-align:center; margin:10px 0; font-size:16px; font-weight:900; color:#2d6a8f;" class="print-name">
+        نام دانش‌آموز: <span id="printStudentName"></span>
+      </div>
+
+      <div class="score-circle" id="scoreCircle">
+        <span class="score-text" id="scoreText">۰</span>
+      </div>
+      <div class="report-message" id="reportMessage"></div>
+      
+      <div class="answer-key" id="answerKey"></div>
+    </div>
+    
+    <div class="no-print">
+      <button class="print-btn" onclick="printReport()">🖨️ چاپ کارنامه</button>
+      <button class="print-btn" onclick="sendReport()">📤 ارسال برای معلم</button>
+      <button class="restart-btn" onclick="goBack()">🔙 بازگشت به منو</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== داده‌های آموزشی ====================
+// تصاویر در پوشه img قرار دارند: standing.png, takbir.png, ruku.png, sujud.png, tashahhud.png, qunut.png
+const lessons = {
+  sobh: {
+    title: '🌅 نماز صبح (۲ رکعت)',
+    emoji: '🌅',
+    steps: [
+      {
+        title: 'آماده شدن و نیت',
+        content: `
+          <p>🌸 دختر گلم! قبل از نماز این کارها را انجام بده:</p>
+          <p>✅ وضو بگیر (شستن صورت، دست‌ها، مسح سر و پا)</p>
+          <p>✅ لباس پاک و تمیز بپوش</p>
+          <p>✅ رو به قبله (کعبه) بایست</p>
+          <div class="tip-box">وقت نماز صبح: از اذان صبح تا طلوع آفتاب</div>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - نیت و تکبیرةالاحرام',
+        content: `
+          <p>🤲 <b>نیت:</b> در دل بگو: «نماز صبح را ۲ رکعتی می‌خوانم قربةً الی الله»</p>
+          <p>🙌 <b>تکبیرةالاحرام:</b> دست‌ها را تا گوش بالا بیاور و بگو:</p>
+          <span class="arabic">اللهُ أکبَر</span>
+          <span class="meaning">معنی: خدا بزرگ‌تر است</span>
+        `,
+        img: 'img/takbir.png'
+      },
+      {
+        title: 'رکعت اول - سوره حمد',
+        content: `
+          <p>📖 <b>سوره حمد را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">اَلْحَمْدُ لِلّهِ رَبِّ الْعالَمِینَ</span>
+          <span class="arabic">اَلرَّحْمنِ الرَّحِیمِ * مالِکِ یَوْمِ الدِّینِ</span>
+          <span class="arabic">إِیّاکَ نَعْبُدُ وَ إِیّاکَ نَسْتَعِینُ</span>
+          <span class="arabic">اِهْدِنَا الصِّراطَ الْمُسْتَقِیمَ</span>
+          <span class="arabic">صِراطَ الَّذِینَ أَنْعَمْتَ عَلَیْهِمْ</span>
+          <span class="arabic">غَیْرِ الْمَغْضُوبِ عَلَیْهِمْ وَ لاَ الضّالِّینَ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - سوره توحید',
+        content: `
+          <p>📖 <b>بعد از سوره حمد، سوره توحید را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">قُلْ هُوَ اللهُ اَحَدٌ</span>
+          <span class="arabic">اَللهُ الصَّمَدُ</span>
+          <span class="arabic">لَمْ یَلِدْ وَ لَمْ یُولَدْ</span>
+          <span class="arabic">وَ لَمْ یَکُنْ لَهُ کُفُواً اَحَدٌ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - رکوع',
+        content: `
+          <p>🧎‍♀️ <b>رکوع:</b> خم شو و دست‌ها را روی زانو بگذار</p>
+          <span class="arabic">سُبْحانَ رَبِّیَ الْعَظِیمِ وَ بِحَمْدِهِ</span>
+          <span class="meaning">معنی: پاک و منزّه است پروردگار بزرگ من</span>
+          <p>✨ بعد از رکوع، راست بایست و بگو: «سَمِعَ اللهُ لِمَنْ حَمِدَهُ»</p>
+        `,
+        img: 'img/ruku.png'
+      },
+      {
+        title: 'رکعت اول - سجده',
+        content: `
+          <p>🙇‍♀️ <b>سجده اول:</b> پیشانی، کف دست‌ها، زانوها و نوک پاها را روی زمین بگذار</p>
+          <span class="arabic">سُبْحانَ رَبِّیَ الْأَعْلَی وَ بِحَمْدِهِ</span>
+          <span class="meaning">معنی: پاک و منزّه است پروردگار برتر من</span>
+          <p>✨ بین دو سجده بنشین و بگو: «اَسْتَغْفِرُ اللهَ رَبِّی وَ اَتُوبُ اِلَیْهِ»</p>
+          <p>🙇‍♀️ <b>سجده دوم:</b> دوباره به سجده برو و ذکر سجده را بگو.</p>
+          <div class="tip-box">در هر رکعت ۲ سجده انجام می‌دهیم</div>
+        `,
+        img: 'img/sujud.png'
+      },
+      {
+        title: 'رکعت دوم - سوره حمد و توحید',
+        content: `
+          <p>📖 دوباره سوره حمد و سپس سوره توحید را کامل می‌خوانیم.</p>
+          <div class="tip-box">مثل رکعت اول! حمد و توحید را با دقت بخوان.</div>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت دوم - قنوت',
+        content: `
+          <p>🤲 <b>قنوت:</b> دست‌ها را به دعا بالا بیاور و بگو:</p>
+          <span class="arabic">رَبَّنا آتِنا فِی الدُّنْیا حَسَنَةً وَ فِی الْآخِرَةِ حَسَنَةً وَ قِنا عَذابَ النَّارِ</span>
+          <span class="meaning">خدایا! در دنیا و آخرت به ما خوبی عطا کن و ما را از عذاب آتش نگه دار</span>
+        `,
+        img: 'img/qunut.png'
+      },
+      {
+        title: 'رکعت دوم - رکوع و سجده',
+        content: `
+          <p>🧎‍♀️ رکوع را انجام بده و ذکر آن را بگو.</p>
+          <p>🙇‍♀️ ۲ سجده را انجام بده و ذکر آن را بگو.</p>
+        `,
+        img: 'img/sujud.png'
+      },
+      {
+        title: 'رکعت دوم - تشهد و سلام',
+        content: `
+          <p>🧎‍♀️ بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>☮️ <b>سلام پایانی:</b></p>
+          <span class="arabic">اَلسَّلامُ عَلَیک اَیُهَا النَّبِیُّ وَ رَحْمَةُ اللَّهِ وَ بَرَکاتُهُ</span>
+          <span class="arabic">اَلسَّلامُ عَلَینا وَ عَلی عِبادِ اللَّهِ الصّالِحینَ</span>
+          <span class="arabic">اَلسَّلامُ عَلَیکمْ وَ رَحْمَةُ اللَّه وَ بَرَکاتُهُ</span>
+          <p>🎉 آفرین! نماز صبح تمام شد.</p>
+        `,
+        img: 'img/tashahhud.png'
+      }
+    ]
+  },
+  
+  zohr: {
+    title: '☀️ نماز ظهر (۴ رکعت)',
+    emoji: '☀️',
+    steps: [
+      {
+        title: 'آماده شدن و نیت',
+        content: `
+          <p>☀️ وقت نماز ظهر: بعد از اذان ظهر تا نزدیک غروب</p>
+          <p>🤲 نیت کن: «نماز ظهر را ۴ رکعتی می‌خوانم قربةً الی الله»</p>
+          <p>🙌 تکبیرةالاحرام بگو: <b>اللهُ أکبَر</b></p>
+        `,
+        img: 'img/takbir.png'
+      },
+      {
+        title: 'رکعت اول - سوره حمد',
+        content: `
+          <p>📖 <b>سوره حمد را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">اَلْحَمْدُ لِلّهِ رَبِّ الْعالَمِینَ</span>
+          <span class="arabic">اَلرَّحْمنِ الرَّحِیمِ * مالِکِ یَوْمِ الدِّینِ</span>
+          <span class="arabic">إِیّاکَ نَعْبُدُ وَ إِیّاکَ نَسْتَعِینُ</span>
+          <span class="arabic">اِهْدِنَا الصِّراطَ الْمُسْتَقِیمَ</span>
+          <span class="arabic">صِراطَ الَّذِینَ أَنْعَمْتَ عَلَیْهِمْ</span>
+          <span class="arabic">غَیْرِ الْمَغْضُوبِ عَلَیْهِمْ وَ لاَ الضّالِّینَ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - سوره توحید',
+        content: `
+          <p>📖 <b>بعد از سوره حمد، سوره توحید را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">قُلْ هُوَ اللهُ اَحَدٌ</span>
+          <span class="arabic">اَللهُ الصَّمَدُ</span>
+          <span class="arabic">لَمْ یَلِدْ وَ لَمْ یُولَدْ</span>
+          <span class="arabic">وَ لَمْ یَکُنْ لَهُ کُفُواً اَحَدٌ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - رکوع و سجده',
+        content: `
+          <p>🧎‍♀️ <b>رکوع:</b> خم شو و بگو: <span class="arabic" style="display:inline; padding:2px 8px;">سُبْحانَ رَبِّیَ الْعَظِیمِ وَ بِحَمْدِهِ</span></p>
+          <p>🙇‍♀️ <b>سجده اول:</b> به سجده برو و بگو: <span class="arabic" style="display:inline; padding:2px 8px;">سُبْحانَ رَبِّیَ الْأَعْلَی وَ بِحَمْدِهِ</span></p>
+          <p>✨ بین دو سجده بنشین و بگو: «اَسْتَغْفِرُ اللهَ رَبِّی وَ اَتُوبُ اِلَیْهِ»</p>
+          <p>🙇‍♀️ <b>سجده دوم:</b> دوباره به سجده برو و ذکر سجده را بگو.</p>
+        `,
+        img: 'img/sujud.png'
+      },
+      {
+        title: 'رکعت دوم - سوره حمد و توحید',
+        content: `
+          <p>📖 دوباره سوره حمد و سپس سوره توحید را کامل می‌خوانیم.</p>
+          <p>🧎‍♀️ رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت دوم - تشهد اول',
+        content: `
+          <p>🧎‍♀️ بعد از سجده دوم رکعت دوم، بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>🚺 سپس بلند شو و بگو: «بِحَوْلِ اللهِ وَ قُوَّتِهِ اَقُومُ وَ اَقْعُدُ»</p>
+        `,
+        img: 'img/tashahhud.png'
+      },
+      {
+        title: 'رکعت سوم - تسبیحات اربعه',
+        content: `
+          <p>🌟 در رکعت سوم به جای حمد و سوره، <b>تسبیحات اربعه</b> می‌خوانیم:</p>
+          <span class="arabic">سُبْحانَ اللهِ وَ الْحَمْدُ لِلّهِ</span>
+          <span class="arabic">وَ لا اِلهَ اِلاَّ اللهُ وَ اللهُ اَکْبَرُ</span>
+          <span class="meaning">معنی: خدا پاک است، ستایش برای خداست، خدایی جز خدا نیست و خدا بزرگ‌تر است</span>
+          <p>🧎‍♀️ سپس رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت چهارم - تسبیحات اربعه، رکوع و سجده',
+        content: `
+          <p>🌟 دوباره تسبیحات اربعه را بخوان:</p>
+          <span class="arabic">سُبْحانَ اللهِ وَ الْحَمْدُ لِلّهِ</span>
+          <span class="arabic">وَ لا اِلهَ اِلاَّ اللهُ وَ اللهُ اَکْبَرُ</span>
+          <p>🧎‍♀️ رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/ruku.png'
+      },
+      {
+        title: 'تشهد و سلام پایانی',
+        content: `
+          <p>🧎‍♀️ در رکعت چهارم بعد از سجده دوم بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>☮️ سپس <b>سلام</b> بده:</p>
+          <span class="arabic">اَلسَّلامُ عَلَیک اَیُهَا النَّبِیُّ وَ رَحْمَةُ اللَّهِ وَ بَرَکاتُهُ</span>
+          <span class="arabic">اَلسَّلامُ عَلَینا وَ عَلی عِبادِ اللَّهِ الصّالِحینَ</span>
+          <span class="arabic">اَلسَّلامُ عَلَیکمْ وَ رَحْمَةُ اللَّه وَ بَرَکاتُهُ</span>
+          <p>🎉 آفرین! نماز ظهر تمام شد.</p>
+        `,
+        img: 'img/tashahhud.png'
+      }
+    ]
+  },
+  
+  asr: {
+    title: '🌤️ نماز عصر (۴ رکعت)',
+    emoji: '🌤️',
+    steps: [
+      {
+        title: 'آماده شدن و نیت',
+        content: `
+          <p>🌤️ وقت نماز عصر: بعد از نماز ظهر تا نزدیک غروب</p>
+          <p>🤲 نیت کن: «نماز عصر را ۴ رکعتی می‌خوانم قربةً الی الله»</p>
+          <p>🙌 تکبیرةالاحرام بگو: <b>اللهُ أکبَر</b></p>
+          <div class="tip-box">نماز عصر دقیقاً مثل نماز ظهر است، فقط نیت آن فرق می‌کند</div>
+        `,
+        img: 'img/takbir.png'
+      },
+      {
+        title: 'رکعت اول - سوره حمد',
+        content: `
+          <p>📖 <b>سوره حمد را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">اَلْحَمْدُ لِلّهِ رَبِّ الْعالَمِینَ</span>
+          <span class="arabic">اَلرَّحْمنِ الرَّحِیمِ * مالِکِ یَوْمِ الدِّینِ</span>
+          <span class="arabic">إِیّاکَ نَعْبُدُ وَ إِیّاکَ نَسْتَعِینُ</span>
+          <span class="arabic">اِهْدِنَا الصِّراطَ الْمُسْتَقِیمَ</span>
+          <span class="arabic">صِراطَ الَّذِینَ أَنْعَمْتَ عَلَیْهِمْ</span>
+          <span class="arabic">غَیْرِ الْمَغْضُوبِ عَلَیْهِمْ وَ لاَ الضّالِّینَ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - سوره توحید',
+        content: `
+          <p>📖 <b>بعد از سوره حمد، سوره توحید را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">قُلْ هُوَ اللهُ اَحَدٌ</span>
+          <span class="arabic">اَللهُ الصَّمَدُ</span>
+          <span class="arabic">لَمْ یَلِدْ وَ لَمْ یُولَدْ</span>
+          <span class="arabic">وَ لَمْ یَکُنْ لَهُ کُفُواً اَحَدٌ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - رکوع و سجده',
+        content: `
+          <p>🧎‍♀️ <b>رکوع:</b> خم شو و بگو: <span class="arabic" style="display:inline; padding:2px 8px;">سُبْحانَ رَبِّیَ الْعَظِیمِ وَ بِحَمْدِهِ</span></p>
+          <p>🙇‍♀️ <b>سجده اول:</b> به سجده برو و بگو: <span class="arabic" style="display:inline; padding:2px 8px;">سُبْحانَ رَبِّیَ الْأَعْلَی وَ بِحَمْدِهِ</span></p>
+          <p>✨ بین دو سجده بنشین و بگو: «اَسْتَغْفِرُ اللهَ رَبِّی وَ اَتُوبُ اِلَیْهِ»</p>
+          <p>🙇‍♀️ <b>سجده دوم:</b> دوباره به سجده برو و ذکر سجده را بگو.</p>
+        `,
+        img: 'img/sujud.png'
+      },
+      {
+        title: 'رکعت دوم - سوره حمد و توحید',
+        content: `
+          <p>📖 دوباره سوره حمد و سپس سوره توحید را کامل می‌خوانیم.</p>
+          <p>🧎‍♀️ رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت دوم - تشهد اول',
+        content: `
+          <p>🧎‍♀️ بعد از سجده دوم رکعت دوم، بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>🚺 سپس بلند شو و بگو: «بِحَوْلِ اللهِ وَ قُوَّتِهِ اَقُومُ وَ اَقْعُدُ»</p>
+        `,
+        img: 'img/tashahhud.png'
+      },
+      {
+        title: 'رکعت سوم - تسبیحات اربعه',
+        content: `
+          <p>🌟 در رکعت سوم به جای حمد و سوره، <b>تسبیحات اربعه</b> می‌خوانیم:</p>
+          <span class="arabic">سُبْحانَ اللهِ وَ الْحَمْدُ لِلّهِ</span>
+          <span class="arabic">وَ لا اِلهَ اِلاَّ اللهُ وَ اللهُ اَکْبَرُ</span>
+          <p>🧎‍♀️ سپس رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت چهارم - تسبیحات اربعه، رکوع و سجده',
+        content: `
+          <p>🌟 دوباره تسبیحات اربعه را بخوان:</p>
+          <span class="arabic">سُبْحانَ اللهِ وَ الْحَمْدُ لِلّهِ</span>
+          <span class="arabic">وَ لا اِلهَ اِلاَّ اللهُ وَ اللهُ اَکْبَرُ</span>
+          <p>🧎‍♀️ رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/ruku.png'
+      },
+      {
+        title: 'تشهد و سلام پایانی',
+        content: `
+          <p>🧎‍♀️ در رکعت چهارم بعد از سجده دوم بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>☮️ سپس <b>سلام</b> بده:</p>
+          <span class="arabic">اَلسَّلامُ عَلَیک اَیُهَا النَّبِیُّ وَ رَحْمَةُ اللَّهِ وَ بَرَکاتُهُ</span>
+          <span class="arabic">اَلسَّلامُ عَلَینا وَ عَلی عِبادِ اللَّهِ الصّالِحینَ</span>
+          <span class="arabic">اَلسَّلامُ عَلَیکمْ وَ رَحْمَةُ اللَّه وَ بَرَکاتُهُ</span>
+          <p>🎉 آفرین! نماز عصر تمام شد.</p>
+        `,
+        img: 'img/tashahhud.png'
+      }
+    ]
+  },
+  
+  maghreb: {
+    title: '🌇 نماز مغرب (۳ رکعت)',
+    emoji: '🌇',
+    steps: [
+      {
+        title: 'آماده شدن و نیت',
+        content: `
+          <p>🌇 وقت نماز مغرب: بعد از اذان مغرب تا نیمه شب</p>
+          <p>🤲 نیت کن: «نماز مغرب را ۳ رکعتی می‌خوانم قربةً الی الله»</p>
+          <p>🙌 تکبیرةالاحرام بگو: <b>اللهُ أکبَر</b></p>
+          <div class="tip-box">نماز مغرب ۳ رکعت است: ۲ رکعت اول مثل نماز صبح + ۱ رکعت آخر مثل رکعت سوم نماز ظهر</div>
+        `,
+        img: 'img/takbir.png'
+      },
+      {
+        title: 'رکعت اول - سوره حمد',
+        content: `
+          <p>📖 <b>سوره حمد را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">اَلْحَمْدُ لِلّهِ رَبِّ الْعالَمِینَ</span>
+          <span class="arabic">اَلرَّحْمنِ الرَّحِیمِ * مالِکِ یَوْمِ الدِّینِ</span>
+          <span class="arabic">إِیّاکَ نَعْبُدُ وَ إِیّاکَ نَسْتَعِینُ</span>
+          <span class="arabic">اِهْدِنَا الصِّراطَ الْمُسْتَقِیمَ</span>
+          <span class="arabic">صِراطَ الَّذِینَ أَنْعَمْتَ عَلَیْهِمْ</span>
+          <span class="arabic">غَیْرِ الْمَغْضُوبِ عَلَیْهِمْ وَ لاَ الضّالِّینَ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - سوره توحید',
+        content: `
+          <p>📖 <b>بعد از سوره حمد، سوره توحید را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">قُلْ هُوَ اللهُ اَحَدٌ</span>
+          <span class="arabic">اَللهُ الصَّمَدُ</span>
+          <span class="arabic">لَمْ یَلِدْ وَ لَمْ یُولَدْ</span>
+          <span class="arabic">وَ لَمْ یَکُنْ لَهُ کُفُواً اَحَدٌ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - رکوع و سجده',
+        content: `
+          <p>🧎‍♀️ <b>رکوع:</b> خم شو و بگو: <span class="arabic" style="display:inline; padding:2px 8px;">سُبْحانَ رَبِّیَ الْعَظِیمِ وَ بِحَمْدِهِ</span></p>
+          <p>🙇‍♀️ <b>سجده اول:</b> به سجده برو و بگو: <span class="arabic" style="display:inline; padding:2px 8px;">سُبْحانَ رَبِّیَ الْأَعْلَی وَ بِحَمْدِهِ</span></p>
+          <p>✨ بین دو سجده بنشین و بگو: «اَسْتَغْفِرُ اللهَ رَبِّی وَ اَتُوبُ اِلَیْهِ»</p>
+          <p>🙇‍♀️ <b>سجده دوم:</b> دوباره به سجده برو و ذکر سجده را بگو.</p>
+        `,
+        img: 'img/sujud.png'
+      },
+      {
+        title: 'رکعت دوم - سوره حمد و توحید',
+        content: `
+          <p>📖 دوباره سوره حمد و سپس سوره توحید را کامل می‌خوانیم.</p>
+          <p>🧎‍♀️ رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت دوم - تشهد اول',
+        content: `
+          <p>🧎‍♀️ بعد از سجده دوم رکعت دوم، بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>🚺 سپس بلند شو و بگو: «بِحَوْلِ اللهِ وَ قُوَّتِهِ اَقُومُ وَ اَقْعُدُ»</p>
+        `,
+        img: 'img/tashahhud.png'
+      },
+      {
+        title: 'رکعت سوم - تسبیحات اربعه، رکوع و سجده',
+        content: `
+          <p>🌟 در رکعت سوم به جای حمد و سوره، <b>تسبیحات اربعه</b> می‌خوانیم:</p>
+          <span class="arabic">سُبْحانَ اللهِ وَ الْحَمْدُ لِلّهِ</span>
+          <span class="arabic">وَ لا اِلهَ اِلاَّ اللهُ وَ اللهُ اَکْبَرُ</span>
+          <p>🧎‍♀️ سپس رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'تشهد و سلام پایانی',
+        content: `
+          <p>🧎‍♀️ بعد از سجده دوم رکعت سوم، بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>☮️ سپس <b>سلام</b> بده:</p>
+          <span class="arabic">اَلسَّلامُ عَلَیک اَیُهَا النَّبِیُّ وَ رَحْمَةُ اللَّهِ وَ بَرَکاتُهُ</span>
+          <span class="arabic">اَلسَّلامُ عَلَینا وَ عَلی عِبادِ اللَّهِ الصّالِحینَ</span>
+          <span class="arabic">اَلسَّلامُ عَلَیکمْ وَ رَحْمَةُ اللَّه وَ بَرَکاتُهُ</span>
+          <p>🎉 آفرین! نماز مغرب تمام شد.</p>
+        `,
+        img: 'img/tashahhud.png'
+      }
+    ]
+  },
+  
+  esha: {
+    title: '🌙 نماز عشاء (۴ رکعت)',
+    emoji: '🌙',
+    steps: [
+      {
+        title: 'آماده شدن و نیت',
+        content: `
+          <p>🌙 وقت نماز عشاء: بعد از نماز مغرب تا نیمه شب</p>
+          <p>🤲 نیت کن: «نماز عشاء را ۴ رکعتی می‌خوانم قربةً الی الله»</p>
+          <p>🙌 تکبیرةالاحرام بگو: <b>اللهُ أکبَر</b></p>
+          <div class="tip-box">نماز عشاء مثل نماز ظهر و عصر ۴ رکعتی است</div>
+        `,
+        img: 'img/takbir.png'
+      },
+      {
+        title: 'رکعت اول - سوره حمد',
+        content: `
+          <p>📖 <b>سوره حمد را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">اَلْحَمْدُ لِلّهِ رَبِّ الْعالَمِینَ</span>
+          <span class="arabic">اَلرَّحْمنِ الرَّحِیمِ * مالِکِ یَوْمِ الدِّینِ</span>
+          <span class="arabic">إِیّاکَ نَعْبُدُ وَ إِیّاکَ نَسْتَعِینُ</span>
+          <span class="arabic">اِهْدِنَا الصِّراطَ الْمُسْتَقِیمَ</span>
+          <span class="arabic">صِراطَ الَّذِینَ أَنْعَمْتَ عَلَیْهِمْ</span>
+          <span class="arabic">غَیْرِ الْمَغْضُوبِ عَلَیْهِمْ وَ لاَ الضّالِّینَ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - سوره توحید',
+        content: `
+          <p>📖 <b>بعد از سوره حمد، سوره توحید را کامل می‌خوانیم:</b></p>
+          <span class="arabic">بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ</span>
+          <span class="arabic">قُلْ هُوَ اللهُ اَحَدٌ</span>
+          <span class="arabic">اَللهُ الصَّمَدُ</span>
+          <span class="arabic">لَمْ یَلِدْ وَ لَمْ یُولَدْ</span>
+          <span class="arabic">وَ لَمْ یَکُنْ لَهُ کُفُواً اَحَدٌ</span>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت اول - رکوع و سجده',
+        content: `
+          <p>🧎‍♀️ <b>رکوع:</b> خم شو و بگو: <span class="arabic" style="display:inline; padding:2px 8px;">سُبْحانَ رَبِّیَ الْعَظِیمِ وَ بِحَمْدِهِ</span></p>
+          <p>🙇‍♀️ <b>سجده اول:</b> به سجده برو و بگو: <span class="arabic" style="display:inline; padding:2px 8px;">سُبْحانَ رَبِّیَ الْأَعْلَی وَ بِحَمْدِهِ</span></p>
+          <p>✨ بین دو سجده بنشین و بگو: «اَسْتَغْفِرُ اللهَ رَبِّی وَ اَتُوبُ اِلَیْهِ»</p>
+          <p>🙇‍♀️ <b>سجده دوم:</b> دوباره به سجده برو و ذکر سجده را بگو.</p>
+        `,
+        img: 'img/sujud.png'
+      },
+      {
+        title: 'رکعت دوم - سوره حمد و توحید',
+        content: `
+          <p>📖 دوباره سوره حمد و سپس سوره توحید را کامل می‌خوانیم.</p>
+          <p>🧎‍♀️ رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت دوم - تشهد اول',
+        content: `
+          <p>🧎‍♀️ بعد از سجده دوم رکعت دوم، بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>🚺 سپس بلند شو و بگو: «بِحَوْلِ اللهِ وَ قُوَّتِهِ اَقُومُ وَ اَقْعُدُ»</p>
+        `,
+        img: 'img/tashahhud.png'
+      },
+      {
+        title: 'رکعت سوم - تسبیحات اربعه',
+        content: `
+          <p>🌟 در رکعت سوم به جای حمد و سوره، <b>تسبیحات اربعه</b> می‌خوانیم:</p>
+          <span class="arabic">سُبْحانَ اللهِ وَ الْحَمْدُ لِلّهِ</span>
+          <span class="arabic">وَ لا اِلهَ اِلاَّ اللهُ وَ اللهُ اَکْبَرُ</span>
+          <p>🧎‍♀️ سپس رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/standing.png'
+      },
+      {
+        title: 'رکعت چهارم - تسبیحات اربعه، رکوع و سجده',
+        content: `
+          <p>🌟 دوباره تسبیحات اربعه را بخوان:</p>
+          <span class="arabic">سُبْحانَ اللهِ وَ الْحَمْدُ لِلّهِ</span>
+          <span class="arabic">وَ لا اِلهَ اِلاَّ اللهُ وَ اللهُ اَکْبَرُ</span>
+          <p>🧎‍♀️ رکوع و ۲ سجده انجام بده.</p>
+        `,
+        img: 'img/ruku.png'
+      },
+      {
+        title: 'تشهد و سلام پایانی',
+        content: `
+          <p>🧎‍♀️ در رکعت چهارم بعد از سجده دوم بنشین و <b>تشهد</b> را بخوان:</p>
+          <span class="arabic">الحَمْدُ للّٰهِ اشْهَدُ انْ لاٰ الٰهَ الَّا اللّٰهُ وَحْدَهُ لاٰ شَریکَ لَهُ</span>
+          <span class="arabic">وَاَشْهَدُ انَّ مُحَمَّداً عَبدُهُ وَرَسُولُه</span>
+          <span class="arabic">اللّهُمَّ صَلِّ عَلیٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</span>
+          <p>☮️ سپس <b>سلام</b> بده:</p>
+          <span class="arabic">اَلسَّلامُ عَلَیک اَیُهَا النَّبِیُّ وَ رَحْمَةُ اللَّهِ وَ بَرَکاتُهُ</span>
+          <span class="arabic">اَلسَّلامُ عَلَینا وَ عَلی عِبادِ اللَّهِ الصّالِحینَ</span>
+          <span class="arabic">اَلسَّلامُ عَلَیکمْ وَ رَحْمَةُ اللَّه وَ بَرَکاتُهُ</span>
+          <p>🎉 آفرین! نماز عشاء تمام شد.</p>
+        `,
+        img: 'img/tashahhud.png'
+      }
+    ]
+  }
+};
+
+// ==================== آزمون ====================
+const quizQuestions = [
+  { q: 'نماز صبح چند رکعت است؟', options: ['۲ رکعت', '۳ رکعت', '۴ رکعت', '۱ رکعت'], answer: 0 },
+  { q: 'نماز مغرب چند رکعت است؟', options: ['۲ رکعت', '۳ رکعت', '۴ رکعت', '۵ رکعت'], answer: 1 },
+  { q: 'در رکعت سوم و چهارم نمازهای ۴ رکعتی چه می‌خوانیم؟', options: ['سوره حمد', 'سوره توحید', 'تسبیحات اربعه', 'قنوت'], answer: 2 },
+  { q: 'قبل از نماز چه کاری باید انجام دهیم؟', options: ['وضو بگیریم', 'بازی کنیم', 'تلویزیون ببینیم', 'بخوابیم'], answer: 0 },
+  { q: 'در هر رکعت چند سجده انجام می‌دهیم؟', options: ['۱ سجده', '۲ سجده', '۳ سجده', '۴ سجده'], answer: 1 },
+  { q: '«اللهُ أکبَر» یعنی چه؟', options: ['خدا کوچک است', 'خدا بزرگ‌تر است', 'خدا یکی است', 'خدا مهربان است'], answer: 1 },
+  { q: 'نماز عشاء چند رکعت است؟', options: ['۲ رکعت', '۳ رکعت', '۴ رکعت', '۵ رکعت'], answer: 2 },
+  { q: 'کدام نماز ۳ رکعت است؟', options: ['صبح', 'ظهر', 'مغرب', 'عصر'], answer: 2 }
+];
+
+// ==================== متغیرهای وضعیت ====================
+let currentLesson = null;
+let currentStep = 0;
+let userAnswers = {};
+let finalScore = 0;
+
+// ==================== توابع ====================
+function startLesson(id) {
+  currentLesson = id;
+  currentStep = 0;
+  document.getElementById('mainMenu').style.display = 'none';
+  document.getElementById('lessonScreen').classList.add('active');
+  document.getElementById('quizScreen').classList.remove('active');
+  document.getElementById('reportScreen').classList.remove('active');
+  renderStep();
+}
+
+function renderStep() {
+  const lesson = lessons[currentLesson];
+  const step = lesson.steps[currentStep];
+  const total = lesson.steps.length;
+  
+  document.getElementById('lessonTitle').textContent = lesson.title;
+  document.getElementById('progressFill').style.width = ((currentStep + 1) / total * 100) + '%';
+  document.getElementById('progressText').textContent = `مرحله ${toPersian(currentStep + 1)} از ${toPersian(total)}`;
+  
+  // ساخت محتوای کارت مرحله با تصویر
+  let imgHtml = '';
+  if (step.img) {
+    imgHtml = `
+      <div class="image-container">
+        <img src="${step.img}" alt="${step.title}" class="prayer-img" onerror="this.style.display='none'">
+      </div>
+    `;
+  }
+
+  document.getElementById('stepCard').innerHTML = `
+    <div class="step-number">${toPersian(currentStep + 1)}</div>
+    <div class="step-title">${step.title}</div>
+    ${imgHtml}
+    <div class="step-content">${step.content}</div>
+  `;
+  
+  document.getElementById('prevBtn').disabled = currentStep === 0;
+  
+  const nextBtn = document.getElementById('nextBtn');
+  if (currentStep === total - 1) {
+    nextBtn.textContent = '✅ پایان آموزش';
+    nextBtn.onclick = () => { goBack(); };
+  } else {
+    nextBtn.textContent = 'مرحله بعد ▶';
+    nextBtn.onclick = nextStep;
+  }
+}
+
+function nextStep() {
+  const total = lessons[currentLesson].steps.length;
+  if (currentStep < total - 1) {
+    currentStep++;
+    renderStep();
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    currentStep--;
+    renderStep();
+  }
+}
+
+function startQuiz() {
+  document.getElementById('mainMenu').style.display = 'none';
+  document.getElementById('lessonScreen').classList.remove('active');
+  document.getElementById('quizScreen').classList.add('active');
+  document.getElementById('reportScreen').classList.remove('active');
+  
+  userAnswers = {};
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = quizQuestions.map((q, i) => `
+    <div class="question-card">
+      <div class="q-text">${toPersian(i+1)}. ${q.q}</div>
+      <div class="options">
+        ${q.options.map((opt, j) => `
+          <button class="option" onclick="selectOption(${i}, ${j}, this)">
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectOption(qIndex, optIndex, btn) {
+  userAnswers[qIndex] = optIndex;
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function submitQuiz() {
+  const total = quizQuestions.length;
+  const answered = Object.keys(userAnswers).length;
+  
+  if (answered < total) {
+    alert('🌸 گلم، لطفاً به همه سوال‌ها جواب بده!');
+    return;
+  }
+  
+  let correctCount = 0;
+  let answerHTML = '';
+  
+  quizQuestions.forEach((q, i) => {
+    const userAns = userAnswers[i];
+    const isCorrect = userAns === q.answer;
+    if (isCorrect) correctCount++;
+    
+    answerHTML += `
+      <div class="answer-item">
+        <b>${toPersian(i+1)}. ${q.q}</b><br>
+        پاسخ تو: ${isCorrect ? '✅' : '❌'} ${q.options[userAns]}<br>
+        <span class="correct-answer">پاسخ صحیح: ${q.options[q.answer]}</span>
+      </div>
+    `;
+  });
+  
+  finalScore = Math.round((correctCount / total) * 100);
+  
+  document.getElementById('quizScreen').classList.remove('active');
+  document.getElementById('reportScreen').classList.add('active');
+  
+  document.getElementById('scoreCircle').style.setProperty('--score-deg', (finalScore * 3.6) + 'deg');
+  document.getElementById('scoreText').textContent = toPersian(finalScore) + '٪';
+  
+  let message = '';
+  if (finalScore === 100) message = '🌟 عالی! تو یک نمازخوان ماهر شدی! تبریک می‌گم! 🎉';
+  else if (finalScore >= 80) message = '🌸 خیلی خوب! فقط کمی تمرین بیشتر لازم داری. آفرین!';
+  else if (finalScore >= 60) message = '😊 خوب بود! یک بار دیگه درس‌ها رو مرور کن. تو می‌تونی!';
+  else message = '💪 نگران نباش گلم! دوباره درس‌ها رو ببین و دوباره امتحان بده. تو موفق می‌شی!';
+  
+  document.getElementById('reportMessage').textContent = message;
+  
+  document.getElementById('answerKey').innerHTML = `
+    <h3>📝 پاسخنامه آزمون</h3>
+    <div class="answer-item" style="background:#e6f4ff;border-radius:10px;margin-bottom:10px;">
+      <b>تعداد صحیح: ${toPersian(correctCount)} از ${toPersian(total)}</b> | 
+      <b>نمره: ${toPersian(finalScore)} از ۱۰۰</b>
+    </div>
+    ${answerHTML}
+  `;
+}
+
+function goBack() {
+  document.getElementById('mainMenu').style.display = 'block';
+  document.getElementById('lessonScreen').classList.remove('active');
+  document.getElementById('quizScreen').classList.remove('active');
+  document.getElementById('reportScreen').classList.remove('active');
+  currentLesson = null;
+  currentStep = 0;
+}
+
+function printReport() {
+  const studentName = document.getElementById('studentNameInput').value.trim();
+  if (!studentName) {
+    alert('🌸 گلم، لطفاً ابتدا نام و نام خانوادگی خودت را بنویس!');
+    return;
+  }
+  
+  // تنظیم نام برای چاپ
+  document.getElementById('printStudentName').textContent = studentName;
+  document.querySelector('.print-name').style.display = 'block';
+  document.querySelector('.print-header').style.display = 'block';
+  
+  // فراخوانی چاپ
+  window.print();
+  
+  // برگرداندن حالت
+  setTimeout(() => {
+    document.querySelector('.print-name').style.display = 'none';
+    document.querySelector('.print-header').style.display = 'none';
+  }, 1000);
+}
+
+function sendReport() {
+  const studentName = document.getElementById('studentNameInput').value.trim();
+  if (!studentName) {
+    alert('🌸 گلم، لطفاً ابتدا نام و نام خانوادگی خودت را بنویس تا معلم بدونه کارنامه مال کیه!');
+    return;
+  }
+
+  const text = `بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+🏫 دبستان پروین اعتصامی
+📖 درس: هدیه‌های آسمانی (آموزش نماز) - کلاس سوم یک
+👩‍🏫 معلم: محدثه موسوی
+
+👧 نام دانش‌آموز: ${studentName}
+📊 نمره آزمون: ${toPersian(finalScore)} از ۱۰۰
+
+✅ کارنامه این دانش‌آموز با موفقیت ثبت شد.`;
+
+  // کپی متن در کلیپ‌بورد و باز کردن پیام‌رسان
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert('✅ متن کارنامه کپی شد! حالا می‌توانید آن را در پیام‌رسان (مثل ایتا، شاد یا واتساپ) برای معلم ارسال کنید.');
+      window.open('https://web.eitaa.com/', '_blank');
+    }).catch(() => {
+      alert('📋 لطفاً متن را دستی کپی کنید:\n\n' + text);
+    });
+  } else {
+    alert('📋 لطفاً متن را دستی کپی کنید:\n\n' + text);
+  }
+}
+
+function toPersian(n) {
+  const persian = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  return String(n).replace(/\d/g, d => persian[d]);
+}
+</script>
+</body>
+</html>
